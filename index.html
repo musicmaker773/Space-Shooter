@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alien Cell Survival</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="hud" aria-label="Game status">
+        <div>
+          <span class="label">Time</span>
+          <strong id="timeLeft">3:00</strong>
+          <small>survive to win</small>
+        </div>
+        <div>
+          <span class="label">Cells</span>
+          <strong id="cells">0</strong>
+          <small>restore shield</small>
+        </div>
+        <div class="score-card">
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+          <small>defeat aliens</small>
+        </div>
+        <div>
+          <span class="label">Wave</span>
+          <strong id="wave">1</strong>
+          <small>threat level</small>
+        </div>
+        <button id="restartButton" type="button">Restart</button>
+      </section>
+
+      <section class="arena-wrap" aria-label="Alien Cell Survival game">
+        <canvas id="gameCanvas" width="960" height="600"></canvas>
+
+        <div id="startOverlay" class="overlay">
+          <div class="panel">
+            <p class="eyebrow">3-minute mission</p>
+            <h1>Survive the alien swarm.</h1>
+            <p>
+              Last until the timer reaches 0:00. Collect green energy cells to
+              repair your shield and click to shoot incoming aliens for points.
+            </p>
+            <ul class="mission-list" aria-label="Mission rules">
+              <li>Arrow keys move your ship.</li>
+              <li>Click anywhere in the arena to fire.</li>
+              <li>The first 20 seconds are a warmup; the swarm builds slowly.</li>
+            </ul>
+            <button id="startButton" type="button">Start Mission</button>
+          </div>
+        </div>
+
+        <div id="endOverlay" class="overlay hidden">
+          <div class="panel">
+            <p id="endEyebrow" class="eyebrow">Mission Complete</p>
+            <h2 id="endTitle">You survived.</h2>
+            <p id="endStats">Score 0 · Cells 0 · Wave 1</p>
+            <button id="playAgainButton" type="button">Play Again</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="instructions" aria-label="Controls">
+        <span><strong>Goal:</strong> survive 3 minutes</span>
+        <span><strong>Move:</strong> arrow keys</span>
+        <span><strong>Shoot:</strong> click the arena</span>
+        <span><strong>Energy:</strong> green cells repair shield</span>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
